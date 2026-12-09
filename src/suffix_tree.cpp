@@ -40,6 +40,6 @@ int SuffixTree::getChild(int index, const char symb) const {
 }
 
 void SuffixTree::setChild(int parent_ind, const char symb, int child_ind) {
-    Node &node = nodes_[parent_ind];
+        Node &node = nodes_[parent_ind];
     node.children[symb] = child_ind;
 }

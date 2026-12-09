@@ -18,6 +18,11 @@ class SuffixTree {
 
     static constexpr int ROOT = 0;
 
+    int activeNode_ = ROOT;
+    int activeEdge_ = -1;
+    int activeLength_ = 0;
+    int remainingSuffixCount_ = 0;
+
 public:
     explicit SuffixTree(const std::string& text);
     int createNode(int start, int end);
