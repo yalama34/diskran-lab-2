@@ -31,4 +31,6 @@ public:
     int getChild(int index, const char symb) const;
     void setChild(int parent_ind, const char symb, int child_ind);
     bool walkDown(int child_ind);
+    int createLeaf(int parent_ind, int start_pos);
+    int splitEdge(int child_ind, int pos);
 };

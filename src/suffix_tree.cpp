@@ -57,3 +57,24 @@ bool SuffixTree::walkDown(int child_ind) {
 
     return true;
 }
+
+int SuffixTree::createLeaf(int parent_ind, int start_pos) {
+    int child_ind = createNode(start_pos, -1);
+    setChild(parent_ind, text_[start_pos], child_ind);
+
+    return child_ind;
+}
+
+int SuffixTree::splitEdge(int child_ind, int pos) {
+    int start = nodes_[child_ind].start;
+
+    int new_node = createNode(start, start + activeLength_ - 1);
+
+    nodes_[child_ind].start += activeLength_;
+    setChild(new_node, text_[nodes_[child_ind].start], child_ind);
+    setChild(activeNode_, text_[start], new_node);
+
+    createLeaf(new_node, pos);
+
+    return new_node;
+}
