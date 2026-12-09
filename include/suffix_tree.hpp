@@ -13,9 +13,12 @@ class SuffixTree {
         std::unordered_map<char, int> children;
     };
 
-    std::string text;
-    std::vector<Node> nodes;
+    std::string text_;
+    std::vector<Node> nodes_;
+
+    static constexpr int ROOT = 0;
 
 public:
     explicit SuffixTree(const std::string& text);
+    int createNode(int start, int end);
 };
