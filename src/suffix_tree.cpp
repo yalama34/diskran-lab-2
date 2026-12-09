@@ -28,3 +28,18 @@ int SuffixTree::getEdgeLength(int index) const {
 
     return getEdgeEnd(index) - node.start + 1;
 }
+
+
+int SuffixTree::getChild(int index, const char symb) const {
+    const Node &node = nodes_[index];
+    auto it = node.children.find(symb);
+    if (it == node.children.end()) {
+        return -1;
+    }
+   return it->second;
+}
+
+void SuffixTree::setChild(int parent_ind, const char symb, int child_ind) {
+    Node &node = nodes_[parent_ind];
+    node.children[symb] = child_ind;
+}
