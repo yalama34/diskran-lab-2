@@ -30,4 +30,5 @@ public:
     int getEdgeLength(int index) const;
     int getChild(int index, const char symb) const;
     void setChild(int parent_ind, const char symb, int child_ind);
+    bool walkDown(int child_ind);
 };

@@ -43,3 +43,17 @@ void SuffixTree::setChild(int parent_ind, const char symb, int child_ind) {
         Node &node = nodes_[parent_ind];
     node.children[symb] = child_ind;
 }
+
+bool SuffixTree::walkDown(int child_ind) {
+    int length = getEdgeLength(child_ind);
+
+    if (activeLength_ < length) {
+        return false;
+    }
+
+    activeEdge_ += length;
+    activeLength_ -= length;
+    activeNode_ = child_ind;
+
+    return true;
+}
