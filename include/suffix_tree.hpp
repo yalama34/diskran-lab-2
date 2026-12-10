@@ -35,4 +35,8 @@ public:
     int splitEdge(int child_ind, int pos);
     void setSuffixLink(int node_ind, int link_ind);
     void moveToNextSuffix(int pos);
+
+    void extend(int pos);
+
+    void build();
 };

@@ -12,7 +12,7 @@ int SuffixTree::createNode(int start, int end) {
 int SuffixTree::getEdgeEnd(int index) const {
     const Node &node = nodes_[index];
     if (node.start == -1 && node.end == -1) {
-        return 0;
+        return -1;
     } else if (node.end == -1) {
         return leafEnd_;
     }
@@ -93,4 +93,54 @@ void SuffixTree::moveToNextSuffix(int pos) {
         activeNode_ = nodes_[activeNode_].suffixLink;
     }
     return;
+}
+
+void SuffixTree::extend(int pos) {
+    leafEnd_ = pos;
+    remainingSuffixCount_++;
+
+    int lastNewNode = -1;
+
+    while (remainingSuffixCount_ > 0) {
+        if (activeLength_ == 0) {
+            activeEdge_ = pos;
+        }
+
+        int child = getChild(activeNode_, text_[activeEdge_]);
+
+        if (child == -1) {
+            createLeaf(activeNode_, pos);
+            if (lastNewNode != -1) {
+                setSuffixLink(lastNewNode, activeNode_);
+            }
+            lastNewNode = -1;
+        } else {
+            if (walkDown(child)) {
+                continue;
+            } else {
+                if (text_[nodes_[child].start + activeLength_] != text_[pos]) {
+                    int split = splitEdge(child, pos);
+                    if (lastNewNode != -1) {
+                        setSuffixLink(lastNewNode, split);
+                    }
+                    lastNewNode = split;
+                } else {
+                    activeLength_++;
+                    if (lastNewNode != -1) {
+                        setSuffixLink(lastNewNode, activeNode_);
+                    }
+                    lastNewNode = -1;
+
+                    break;
+                }
+            }
+        }
+        moveToNextSuffix(pos);
+    }
+}
+
+void SuffixTree::build() {
+    for (std::size_t i = 0; i < text_.size(); i++) {
+        extend(i);
+    }
 }
