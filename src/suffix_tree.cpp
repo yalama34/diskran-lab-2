@@ -78,3 +78,19 @@ int SuffixTree::splitEdge(int child_ind, int pos) {
 
     return new_node;
 }
+
+void SuffixTree::setSuffixLink(int node_ind, int link_ind) {
+    nodes_[node_ind].suffixLink = link_ind;
+    return;
+}
+
+void SuffixTree::moveToNextSuffix(int pos) {
+    remainingSuffixCount_--;
+    if (activeNode_ == ROOT && activeLength_ > 0) {
+        activeEdge_ = pos - remainingSuffixCount_ + 1;
+        activeLength_--;
+    } else if (activeNode_ != ROOT) {
+        activeNode_ = nodes_[activeNode_].suffixLink;
+    }
+    return;
+}

@@ -33,4 +33,6 @@ public:
     bool walkDown(int child_ind);
     int createLeaf(int parent_ind, int start_pos);
     int splitEdge(int child_ind, int pos);
+    void setSuffixLink(int node_ind, int link_ind);
+    void moveToNextSuffix(int pos);
 };
