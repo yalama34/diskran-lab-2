@@ -1,4 +1,5 @@
 #include "../include/suffix_tree.hpp"
+#include <algorithm>
 
 SuffixTree::SuffixTree(const std::string& text): text_(text) {
     createNode(-1, -1);
@@ -143,4 +144,59 @@ void SuffixTree::build() {
     for (std::size_t i = 0; i < text_.size(); i++) {
         extend(i);
     }
+}
+
+int SuffixTree::getLeafMask(int depth, int separatorPos) const {
+    int suffixStart = text_.size() - depth;
+
+    if ((suffixStart > separatorPos && suffixStart < text_.size() - 1)) {
+        return 2;
+    } else if (suffixStart < separatorPos) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+int SuffixTree::dfs(int node, int depth, int separatorPos, int& bestDepth, std::vector<int>& bestNodes) const {
+    if (nodes_[node].children.empty()) {
+        return getLeafMask(depth, separatorPos);
+    }
+
+    int mask = 0;
+
+    for (const auto& [symb, child] : nodes_[node].children) {
+        mask |= dfs(child, depth + getEdgeLength(child), separatorPos, bestDepth, bestNodes);
+    }
+
+    if (mask == 3 && depth > 0) {
+        if (depth > bestDepth) {
+            bestDepth = depth;
+            bestNodes.clear();
+            bestNodes.push_back(node);
+        } else if (depth == bestDepth) {
+            bestNodes.push_back(node);
+        }
+    }
+
+    return mask;
+}
+
+std::vector<std::string> SuffixTree::longestCommonSubstrings(int separatorPos) const {
+    int bestDepth = 0;
+    std::vector<int> bestNodes;
+
+    dfs(ROOT, 0, separatorPos, bestDepth, bestNodes);
+
+    std::vector<std::string> result;
+    result.reserve(bestNodes.size());
+
+    for (int node : bestNodes) {
+        int start = getEdgeEnd(node) - bestDepth + 1;
+        result.push_back(text_.substr(start, bestDepth));
+    }
+
+    std::sort(result.begin(), result.end());
+
+    return result;
 }

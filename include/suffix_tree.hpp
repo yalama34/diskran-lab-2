@@ -22,7 +22,6 @@ class SuffixTree {
     int activeEdge_ = -1;
     int activeLength_ = 0;
     int remainingSuffixCount_ = 0;
-
 public:
     explicit SuffixTree(const std::string& text);
     int createNode(int start, int end);
@@ -39,4 +38,10 @@ public:
     void extend(int pos);
 
     void build();
+
+    int getLeafMask(int depth, int separatorPos) const;
+
+    int dfs(int node, int depth, int separatorPos, int& bestDepth, std::vector<int>& bestNodes) const;
+
+    std::vector<std::string> longestCommonSubstrings(int separatorPos) const;
 };
